@@ -1,0 +1,6 @@
+.venv/
+data/
+project.duckdb
+project.duckdb.wal
+exports/
+.env
