@@ -1,5 +1,3 @@
--- Вопрос: сколько тратит каждое домохозяйство по неделям?
-
 CREATE SCHEMA IF NOT EXISTS mart;
 
 CREATE OR REPLACE VIEW mart.household_weekly AS

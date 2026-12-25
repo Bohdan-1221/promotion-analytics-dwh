@@ -8,7 +8,6 @@ WITH n_households_targeted AS (
     FROM stg.campaign_households
     GROUP BY campaign_id
 ),
-
 n_coupons AS (
     SELECT
         campaign_id,
@@ -16,7 +15,6 @@ n_coupons AS (
     FROM stg.coupons
     GROUP BY campaign_id
 ),
-
 n_redemptions AS (
     SELECT
         campaign_id,

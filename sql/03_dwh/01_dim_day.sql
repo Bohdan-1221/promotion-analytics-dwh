@@ -14,7 +14,7 @@ weeks AS (
 camp AS (
     SELECT
         d.day,
-        count(c.campaign_id) AS n_active_campaigns
+        COUNT(c.campaign_id) AS n_active_campaigns
     FROM days AS d
     LEFT JOIN stg.campaigns AS c
            ON d.day BETWEEN c.start_day AND c.end_day

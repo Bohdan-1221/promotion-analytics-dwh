@@ -1,6 +1,13 @@
-.venv/
 data/
-project.duckdb
-project.duckdb.wal
-exports/
+*.duckdb
+*.duckdb.*
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
 .env
+.DS_Store
+.vscode/
+check/
+check.sql
+check_db.py
