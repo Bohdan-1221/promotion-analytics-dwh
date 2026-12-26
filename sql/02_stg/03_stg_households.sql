@@ -17,5 +17,4 @@ SELECT
     TRY_CAST(REGEXP_EXTRACT(classification_3, '\d+') AS INTEGER) AS level_num,
     classification_5 AS group_code,
     TRY_CAST(REGEXP_EXTRACT(classification_5, '\d+') AS INTEGER) AS group_num
-
 FROM raw.hh_demographic;

@@ -4,7 +4,7 @@
 
 A grocery retailer launched 30 targeted marketing campaigns, offering promotional incentives and coupons to selected households.The dataset covers 711 days of customer purchasing activity and contains over 2.5 million transaction records, along with product information, household demographics, campaign assignments, and coupon redemptions.
 
-Targeted households spent far more than the rest, but the campaigns were sent mostly to customers who were already the most active. The goal is to separate what the campaigns changed from who received them, and to answer three questions:
+The goal is to answer three questions:
 
 1. Effect: did the campaigns increase household spending?
 2. Profitability: did the additional sales cover the cost of the campaigns?
@@ -17,8 +17,6 @@ The analysis is supported by a multi-layer data warehouse built with DuckDB and 
 **1. Targeted and non-targeted households were not comparable.**
 Before the first campaign, targeted households had already spent **4.4 times as much** as
 the others (median $778 vs. $179). Campaigns were sent mostly to the best customers.
-
-
 
 **2. No detectable increase in sales.**
 With matched controls, the estimated effect is **+$0.01 per household per day**
@@ -59,8 +57,6 @@ Every interval includes both a loss and a profit (base scenario: 25% margin, $0.
 85% of redemptions came from households that already knew the product.
 
 ## Analytical Methodology
-
----
 
 1. **Naive comparison** of targeted and other households
 2. **Difference-in-differences** compares changes in spending instead of levels
@@ -195,7 +191,12 @@ flowchart LR
 ## Project Structure
 
 ```
-retail-promotion-analytics/
+promotion-analytics-dwh/
+├── images/
+│   ├── coupon_redemptions.png
+│   ├── effect_estimates.png
+│   ├── net_result_by_type.png
+│   └── targeting_by_spend.png
 ├── notebooks/
 │   ├── 01_data_and_selection_bias.ipynb
 │   ├── 02_targeting_and_controls.ipynb
@@ -237,7 +238,7 @@ retail-promotion-analytics/
 3. **Limited matching variables.** Households are matched based on historical spending deciles rather than a broader set of purchasing and demographic characteristics. Differences within matched groups may therefore remain.
 4. **Overlapping campaigns.** Although clean control selection excludes households exposed to overlapping campaigns, treated households may receive multiple promotional offers, making it difficult to isolate individual campaign effects.
 5. **Unavailable profitability data.** Actual product margins, cost of goods sold, and campaign operating expenses are unavailable. Consequently, profitability is evaluated under assumed margin and cost scenarios rather than observed financial results.
-6. **Limited coupon attribution.** Buyer classification relies on a 56-day historical purchase window. Customers classified as new buyers may have purchased eligible products before this period. 
+6. **Limited coupon attribution.** Buyer classification relies on a 56-day historical purchase window. Customers classified as new buyers may have purchased eligible products before this period.
 7. **Limited external validity.** The analysis is based on a single retailer and a specific observation period. The findings may not generalize to other retailers, markets, or promotional strategies.
 
 ## Acknowledgements

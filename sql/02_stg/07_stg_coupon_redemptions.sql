@@ -5,5 +5,5 @@ SELECT
     household_key,
     DAY AS day,
     COUPON_UPC AS coupon_upc,
-    CAMPAIGN as campaign_id
+    CAMPAIGN AS campaign_id
 FROM raw.coupon_redempt;

@@ -17,8 +17,7 @@ windows AS (
         c.start_day - 1 AS pre_to,
         c.start_day - 2 * (least(c.end_day, e.last_day) - c.start_day + 1) AS prepre_from,
         least(c.end_day, e.last_day) + 1 AS post_from,
-        least(c.end_day, e.last_day)
-            + (least(c.end_day, e.last_day) - c.start_day + 1) AS post_to,
+        least(c.end_day, e.last_day) + (least(c.end_day, e.last_day) - c.start_day + 1) AS post_to,
         post_to > e.last_day AS post_truncated
     FROM dwh.dim_campaign AS c
     CROSS JOIN data_end AS e

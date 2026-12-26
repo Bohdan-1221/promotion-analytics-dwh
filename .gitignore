@@ -1,4 +1,5 @@
 data/
+results/
 *.duckdb
 *.duckdb.*
 .venv/

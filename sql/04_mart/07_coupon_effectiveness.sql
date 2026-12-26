@@ -32,10 +32,8 @@ matched_lines AS (
     SELECT
         rp.redemption_id,
         SUM(l.sales_value) AS sales_value,
-        SUM(l.manufacturer_coupon_cost)
-            AS manufacturer_cost,
-        SUM(l.coupon_match_cost)
-            AS retailer_match_cost
+        SUM(l.manufacturer_coupon_cost) AS manufacturer_cost,
+        SUM(l.coupon_match_cost) AS retailer_match_cost
     FROM redemption_products AS rp
     JOIN dwh.fct_sales_line AS l
         ON l.household_key = rp.household_key
@@ -59,7 +57,6 @@ history AS (
         ON l.household_key = rp.household_key
         AND l.product_id = rp.product_id
         AND l.day < rp.day
-
     GROUP BY rp.redemption_id
 ),
 redemption_level AS (
@@ -72,8 +69,7 @@ redemption_level AS (
         m.sales_value,
         m.manufacturer_cost,
         m.retailer_match_cost,
-        m.manufacturer_cost + m.retailer_match_cost
-            AS coupon_cost
+        m.manufacturer_cost + m.retailer_match_cost AS coupon_cost
     FROM redemptions AS r
     LEFT JOIN history AS h USING (redemption_id)
     LEFT JOIN matched_lines AS m USING (redemption_id)
@@ -85,7 +81,7 @@ SELECT
     COUNT(*) AS n_redemptions,
     COUNT(*) FILTER (WHERE rl.is_matched) AS n_matched,
     COUNT(*) FILTER (WHERE rl.is_recent_buyer) AS n_recent_buyers,
-    COUNT(*) FILTER (WHERE NOT rl.is_ever_buyer)   AS n_new_to_product,
+    COUNT(*) FILTER (WHERE NOT rl.is_ever_buyer) AS n_new_to_product,
     COALESCE(SUM(rl.sales_value), 0) AS coupon_sales,
     COALESCE(SUM(rl.coupon_cost), 0) AS coupon_cost,
     COALESCE(SUM(rl.manufacturer_cost), 0) AS manufacturer_cost,
